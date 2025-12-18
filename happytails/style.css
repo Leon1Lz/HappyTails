@@ -1,0 +1,239 @@
+/* === General Body === */
+.login-body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #0078d7, #00b4d8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* === Card === */
+.login-card {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 420px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* === Title === */
+.login-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* === Alerts (Unified) === */
+.alert {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.alert-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* === Form === */
+.login-form .form-group {
+  margin-bottom: 1.2rem;
+}
+.login-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #444;
+}
+.login-form input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.login-form input:focus {
+  border-color: #0078d7;
+  box-shadow: 0 0 6px rgba(0,120,215,0.4);
+  outline: none;
+}
+
+/* === Button === */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover {
+  background: #005a9e;
+  transform: translateY(-2px);
+}
+
+/* === Extra Links === */
+.extra-links {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.extra-links a {
+  color: #0078d7;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.extra-links a:hover {
+  color: #005a9e;
+}
+
+/* === Animation === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Navbar === */
+.navbar {
+  background: #343a40;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar-brand {
+  color: #f8f9fa;
+  font-weight: bold;
+}
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+.navbar a {
+  color: #f8f9fa;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar a:hover {
+  color: #ffc107;
+}
+.navbar a.active {
+  color: #28a745;
+  border-bottom: 2px solid #28a745;
+}
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #f8f9fa;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+/* === Responsive Navbar === */
+@media (max-width: 768px) {
+  .navbar-links {
+    max-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    background: #343a40;
+    padding: 0 10px;
+    opacity: 0;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out, opacity 0.3s ease-out;
+  }
+  .navbar-links.show {
+    max-height: 500px;
+    padding: 10px;
+    opacity: 1;
+  }
+}
+
+/* === Filter Bar === */
+.filter-bar {
+  background: #f1f1f1;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.filter-bar label {
+  margin-right: 10px;
+  font-weight: bold;
+}
+.filter-bar select,
+.filter-bar input[type="date"],
+.filter-bar input[type="text"] {
+  margin-right: 10px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.filter-bar button {
+  padding: 6px 12px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.filter-bar button:hover {
+  background: #0056b3;
+}
+
+/* === Table Styling === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+table th {
+  background: #007bff;
+  color: #fff;
+}
+table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+table tr:hover {
+  background: #f1f1f1;
+}
+
+/* === Inline Forms === */
+.inline-form {
+  display: inline-block;
+  margin: 2px;
+}
+.inline-form button {
+  padding: 4px 8px;
+  font-size: 0.9em;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.inline-form button:hover {
+  opacity: 0.9;
+}

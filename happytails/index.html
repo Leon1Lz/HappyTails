@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HappyTails - Luxury Pet Spa &amp; Grooming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .luxury-gradient {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 50%, #be185d 100%);
+    }
+
+    .pink-gradient {
+      background: linear-gradient(135deg, #f9a8d4 0%, #fbcfe8 50%, #f9a8d4 100%);
+    }
+
+    .hero-section {
+      position: relative;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.95) 0%, rgba(219, 39, 119, 0.95) 50%, rgba(190, 24, 93, 0.95) 100%);
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+      animation: backgroundScroll 60s linear infinite;
+    }
+
+    @keyframes backgroundScroll {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(100px, 100px);
+      }
+    }
+
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .shape:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .shape:nth-child(2) {
+      top: 60%;
+      right: 15%;
+      animation-delay: 5s;
+    }
+
+    .shape:nth-child(3) {
+      bottom: 20%;
+      left: 50%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-50px) rotate(180deg);
+      }
+    }
+
+    .navbar-luxury {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(236, 72, 153, 0.15);
+    }
+
+    .overlay-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.98) 0%, rgba(219, 39, 119, 0.98) 100%);
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .overlay-menu.active {
+      transform: translateX(0);
+    }
+
+    .menu-link {
+      font-size: 3rem;
+      font-family: 'Playfair Display', serif;
+      color: white;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .menu-link:hover {
+      transform: translateX(20px);
+      color: #00BFFF;
+    }
+
+    .luxury-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .luxury-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #f9a8d4, #fbcfe8, #f9a8d4);
+    }
+
+    .luxury-card::before {
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+
+    .luxury-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 80px rgba(255, 117, 140, 0.3);
+    }
+
+    .service-image {
+      height: 280px;
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, rgba(249, 168, 212, 0.1), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .pricing-card-premium {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: white;
+      transform: scale(1.05);
+      border: 2px solid #f9a8d4;
+      box-shadow: 0 15px 50px rgba(236, 72, 153, 0.2);
+    }
+
+    .floating-cta {
+      position: fixed !important;
+      bottom: 30px;
+      right: 30px;
+      z-index: 90;
+      animation: pulse 2s infinite;
+    }
+
+    .text-shimmer {
+      background: linear-gradient(90deg, #f9a8d4 0%, #fbcfe8 50%, #f9a8d4 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.6);
+      }
+
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 20px rgba(236, 72, 153, 0);
+      }
+    }
+
+    .testimonial-slider {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .testimonial-item {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .pink-text {
+      color: #ec4899;
+    }
+
+    .pink-border {
+      border-color: #ec4899;
+    }
+
+    input,
+    textarea,
+    select {
+      transition: all 0.3s ease;
+      border: 2px solid #e5e7eb;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .luxury-button {
+      background: linear-gradient(135deg, #f9a8d4 0%, #fbcfe8 50%, #f9a8d4 100%);
+      background-size: 200% auto;
+      color: #831843;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .luxury-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(236, 72, 153, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .luxury-button:hover::before {
+      left: 100%;
+    }
+
+    .luxury-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(236, 72, 153, 0.35);
+      background-position: right center;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      border-radius: 12px;
+      color: white;
+      font-size: 24px;
+      margin: 0 auto 20px;
+      position: relative;
+      border: 1px solid rgba(249, 168, 212, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .feature-icon:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(236, 72, 153, 0.3);
+    }
+  </style>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto">
+    <!-- Overlay Menu -->
+    <div id="overlay-menu" class="overlay-menu">
+      <button id="close-menu"
+        class="absolute top-8 right-8 text-white text-5xl hover:text-white transition-colors">×</button>
+      <div class="flex flex-col items-center justify-center h-full space-y-8">
+        <a href="#hero" class="menu-link">Home</a>
+        <a href="#services" class="menu-link">Services</a>
+        <a href="#pricing" class="menu-link">Pricing</a>
+        <a href="#reviews" class="menu-link">Reviews</a>
+        <a href="#contact" class="menu-link">Contact</a>
+        <div class="flex space-x-6 mt-8">
+          <a href="php/login.php"
+            class="text-white font-semibold px-8 py-3 rounded-full border-2 border-white hover:bg-white hover:text-pink-600 transition-all text-xl">Login</a>
+          <a href="php/register.php"
+            class="luxury-button px-8 py-3 rounded-full text-xl inline-block text-center pt-3">Sign Up</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-luxury fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <img src="assets/htlogo.png" alt="HappyTails Logo" class="h-12 w-auto" />
+            <div><span id="nav-brand" class="text-2xl font-bold text-gray-800 block"
+                style="font-family: 'Playfair Display', serif;">HappyTails</span> <span
+                class="text-xs text-gray-500 uppercase tracking-wider">Luxury Pet Spa</span>
+            </div>
+          </div>
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#services" class="text-gray-700 font-medium hover:text-pink-600 transition-colors">Services</a>
+            <a href="#pricing" class="text-gray-700 font-medium hover:text-pink-600 transition-colors">Pricing</a>
+            <a href="#reviews" class="text-gray-700 font-medium hover:text-pink-600 transition-colors">Reviews</a>
+            <a href="#contact" class="text-gray-700 font-medium hover:text-pink-600 transition-colors">Contact</a>
+            <a href="php/login.php"
+              class="text-pink-600 font-semibold px-4 py-2 rounded-lg hover:bg-pink-50 transition-all">Login</a>
+            <a href="php/register.php" class="luxury-button px-6 py-2 rounded-lg inline-block">Sign Up</a>
+          </div>
+          <!-- Hamburger Menu -->
+          <button id="open-menu" class="text-gray-700 text-3xl md:hidden">☰</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section pt-24 pb-20 px-6 min-h-screen flex items-center">
+      <div class="floating-shapes">
+        <div class="shape text-9xl">🐾</div>
+        <div class="shape text-9xl">✨</div>
+        <div class="shape text-9xl">💎</div>
+      </div>
+      <div class="max-w-7xl mx-auto relative z-10 text-center">
+        <div class="mb-8"><span
+            class="inline-block px-6 py-2 bg-white bg-opacity-20 backdrop-blur-sm text-white rounded-full text-sm font-semibold tracking-wider">LUXURY
+            PET GROOMING EXPERIENCE</span>
+        </div>
+        <h1 id="hero-title" class="text-6xl md:text-8xl font-bold mb-6 text-white leading-tight">Premium Pet<br>Grooming
+          Services</h1>
+        <p id="hero-subtitle" class="text-2xl md:text-3xl mb-12 text-white opacity-90">Where Your Pets Get The Love They
+          Deserve</p>
+        <a href="php/register.php"
+          class="luxury-button text-xl px-12 py-5 rounded-full font-semibold inline-block hover:text-gray-900">Reserve
+          Your Appointment</a>
+        <div class="mt-16 grid grid-cols-3 gap-8 max-w-3xl mx-auto">
+          <div class="text-white">
+            <div class="text-4xl font-bold mb-2">500+</div>
+            <div class="text-sm opacity-80">Happy Clients</div>
+          </div>
+          <div class="text-white">
+            <div class="text-4xl font-bold mb-2">15+</div>
+            <div class="text-sm opacity-80">Years Experience</div>
+          </div>
+          <div class="text-white">
+            <div class="text-4xl font-bold mb-2">5★</div>
+            <div class="text-sm opacity-80">Rated Service</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-gray-50">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16"><span class="pink-text text-sm font-semibold tracking-wider uppercase">Premium
+            Services</span>
+          <h2 id="services-title" class="text-5xl md:text-6xl font-bold mt-4 text-gray-800">Our Signature Services</h2>
+          <p class="text-xl text-gray-600 mt-4 max-w-2xl mx-auto">Indulge your beloved companion with our world-class
+            grooming treatments</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="luxury-card h-full flex flex-col">
+            <div class="service-image flex items-center justify-center"><span class="text-8xl relative z-10">🐕</span>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+              <h3 class="text-3xl font-bold mb-4 text-gray-800">Signature Dog Grooming</h3>
+              <p class="text-gray-600 mb-6 leading-relaxed flex-grow">Comprehensive care for your canine companion.
+                Includes warm
+                hydrobath, fluff dry, and breed-specific styling.</p>
+              <ul class="space-y-3 mb-6">
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Breed-specific
+                  Styling
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Warm Hydrobath</li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Ear Cleaning</li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Nail Trimming</li>
+              </ul>
+              <a href="php/register.php"
+                class="luxury-button w-full py-3 rounded-lg font-semibold block text-center mt-auto">Book Now</a>
+            </div>
+          </div>
+          <div class="luxury-card h-full flex flex-col">
+            <div class="service-image flex items-center justify-center"
+              style="background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);"><span
+                class="text-8xl relative z-10">🐈</span>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+              <h3 class="text-3xl font-bold mb-4 text-gray-800">Feline Pampering</h3>
+              <p class="text-gray-600 mb-6 leading-relaxed flex-grow">Specialized, gentle handling for our feline
+                guests. From
+                lion cuts to soft baths, we ensure a stress-free experience.</p>
+              <ul class="space-y-3 mb-6">
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Lion Cuts & Trims
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Gentle Degreasing
+                  Bath
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Nail Caps
+                  Application
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Ear Care</li>
+              </ul>
+              <a href="php/register.php"
+                class="luxury-button w-full py-3 rounded-lg font-semibold block text-center mt-auto">Book Now</a>
+            </div>
+          </div>
+          <div class="luxury-card h-full flex flex-col">
+            <div class="service-image flex items-center justify-center"
+              style="background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);"><span
+                class="text-8xl relative z-10">🛁</span>
+            </div>
+            <div class="p-8 flex-grow flex flex-col">
+              <h3 class="text-3xl font-bold mb-4 text-gray-800">Wellness Spa</h3>
+              <p class="text-gray-600 mb-6 leading-relaxed flex-grow">Holistic treatments to rejuvenate your pet. Add
+                these to any
+                grooming session for the ultimate reward.</p>
+              <ul class="space-y-3 mb-6">
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Blueberry Facial
+                  Scrub
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Paw Balm Massage
+                </li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> Teeth Brushing</li>
+                <li class="flex items-center text-gray-700"><span class="pink-text mr-3">✦</span> De-shedding
+                  Treatment
+                </li>
+              </ul>
+              <a href="php/register.php"
+                class="luxury-button w-full py-3 rounded-lg font-semibold block text-center mt-auto">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-6 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16"><span class="pink-text text-sm font-semibold tracking-wider uppercase">Investment
+            Plans</span>
+          <h2 id="pricing-title" class="text-5xl md:text-6xl font-bold mt-4 text-gray-800">Exclusive Packages</h2>
+          <p class="text-xl text-gray-600 mt-4 max-w-2xl mx-auto">Choose the perfect package for your pet's needs</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+          <!-- Dog Grooming Card (Renamed from Essential) -->
+          <!-- Cat Grooming Card (Moved to Side) -->
+          <div class="luxury-card p-8 h-full flex flex-col">
+            <div class="text-center mb-6">
+              <h3 class="text-3xl font-bold text-gray-800 mb-2">Cat Grooming</h3>
+              <p class="text-gray-600">Gentle styling for felines</p>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                <span class="text-gray-700 font-medium">Basic</span>
+                <span class="text-xl font-bold pink-text">₱800.00</span>
+              </li>
+              <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                <span class="text-gray-700 font-medium">Bath and Dry</span>
+                <span class="text-xl font-bold pink-text">₱550.00</span>
+              </li>
+              <li class="flex justify-between items-center">
+                <span class="text-gray-700 font-medium">Premium</span>
+                <span class="text-xl font-bold pink-text">₱1,100.00</span>
+              </li>
+            </ul>
+            <a href="php/register.php"
+              class="luxury-button w-full py-4 rounded-lg font-semibold text-lg block text-center mt-auto">Book Now</a>
+          </div>
+
+          <!-- Cat Grooming Card (Renamed from Royal) -->
+          <!-- Dog Grooming Card (Moved to Center/Highlight) -->
+          <div class="luxury-card pricing-card-premium p-8 h-full flex flex-col">
+            <div class="absolute top-6 right-6">
+              <span class="bg-pink-gradient text-gray-800 px-4 py-1 rounded-full text-xs font-bold">POPULAR</span>
+            </div>
+            <div class="text-center mb-6">
+              <h3 class="text-3xl font-bold mb-2">Dog Grooming</h3>
+              <p class="text-gray-200">Professional care for your pup</p>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex justify-between items-center border-b border-white/20 pb-2">
+                <span class="font-medium">Basic</span>
+                <span class="text-xl font-bold">₱900.00</span>
+              </li>
+              <li class="flex justify-between items-center border-b border-white/20 pb-2">
+                <span class="font-medium">Bath and Dry</span>
+                <span class="text-xl font-bold">₱600.00</span>
+              </li>
+              <li class="flex justify-between items-center border-b border-white/20 pb-2">
+                <span class="font-medium">Diamond</span>
+                <span class="text-xl font-bold">₱1,500.00</span>
+              </li>
+              <li class="flex justify-between items-center">
+                <span class="font-medium">Premium</span>
+                <span class="text-xl font-bold">₱1,200.00</span>
+              </li>
+            </ul>
+            <a href="php/register.php"
+              class="bg-pink-gradient text-gray-800 w-full py-4 rounded-lg font-bold text-lg hover:shadow-2xl transition-all block text-center mt-auto">Book
+              Now</a>
+          </div>
+
+          <!-- Pet SPA Card (Renamed from Ultimate) -->
+          <div class="luxury-card p-8 h-full flex flex-col">
+            <div class="text-center mb-6">
+              <h3 class="text-3xl font-bold text-gray-800 mb-2">Pet SPA</h3>
+              <p class="text-gray-600">Holistic wellness treatments</p>
+            </div>
+            <ul class="space-y-4 mb-8 flex-grow">
+              <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                <span class="text-gray-700 font-medium">Ayurveda</span>
+                <span class="text-xl font-bold pink-text">₱1,600.00</span>
+              </li>
+              <li class="flex justify-between items-center">
+                <span class="text-gray-700 font-medium">Hydra Senses</span>
+                <span class="text-xl font-bold pink-text">₱1,700.00</span>
+              </li>
+            </ul>
+            <a href="php/register.php"
+              class="luxury-button w-full py-4 rounded-lg font-semibold text-lg block text-center mt-auto">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 px-6 bg-gray-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16"><span
+            class="pink-text text-sm font-semibold tracking-wider uppercase">Testimonials</span>
+          <h2 id="reviews-title" class="text-5xl md:text-6xl font-bold mt-4 text-gray-800">What Our Clients Say</h2>
+          <p class="text-xl text-gray-600 mt-4">Trusted by discerning pet parents worldwide</p>
+        </div>
+        <div class="testimonial-slider">
+          <div class="testimonial-track" id="testimonial-track">
+            <div class="testimonial-item px-4">
+              <div class="luxury-card p-12 text-center max-w-4xl mx-auto">
+                <div class="text-6xl mb-6">⭐⭐⭐⭐⭐</div>
+                <p class="text-2xl text-gray-700 italic mb-8 leading-relaxed">"Absolutely exceptional service! My
+                  Persian cat has never looked more gorgeous. The staff treated her like royalty and the results are
+                  stunning. Worth every penny!"</p>
+                <div class="flex items-center justify-center">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-3xl mr-4">
+                    👩</div>
+                  <div class="text-left">
+                    <p class="font-bold text-xl text-gray-800">Victoria Sterling</p>
+                    <p class="text-gray-600">CEO, Fashion Icon</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-item px-4">
+              <div class="luxury-card p-12 text-center max-w-4xl mx-auto">
+                <div class="text-6xl mb-6">⭐⭐⭐⭐⭐</div>
+                <p class="text-2xl text-gray-700 italic mb-8 leading-relaxed">"HappyTails transformed my golden
+                  retriever into a show-stopper! The attention to detail and luxurious atmosphere make every visit a
+                  special occasion."</p>
+                <div class="flex items-center justify-center">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-3xl mr-4">
+                    👨</div>
+                  <div class="text-left">
+                    <p class="font-bold text-xl text-gray-800">James Anderson</p>
+                    <p class="text-gray-600">Business Executive</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-item px-4">
+              <div class="luxury-card p-12 text-center max-w-4xl mx-auto">
+                <div class="text-6xl mb-6">⭐⭐⭐⭐⭐</div>
+                <p class="text-2xl text-gray-700 italic mb-8 leading-relaxed">"The Diamond package is pure magic! My
+                  poodle Bella looks like she just walked off a runway. Premium service in every aspect!"</p>
+                <div class="flex items-center justify-center">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-pink-400 to-red-400 rounded-full flex items-center justify-center text-3xl mr-4">
+                    👩</div>
+                  <div class="text-left">
+                    <p class="font-bold text-xl text-gray-800">Sophia Martinez</p>
+                    <p class="text-gray-600">Interior Designer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-8 space-x-3"><button id="prev-testimonial"
+            class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center pink-text text-xl hover:bg-pink-gradient hover:text-gray-800 transition-all">‹</button>
+          <button id="next-testimonial"
+            class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center pink-text text-xl hover:bg-pink-gradient hover:text-gray-800 transition-all">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16"><span class="pink-text text-sm font-semibold tracking-wider uppercase">Contact
+            Us</span>
+          <h2 id="contact-title" class="text-5xl md:text-6xl font-bold mt-4 text-gray-800">Get In Touch</h2>
+          <p class="text-xl text-gray-600 mt-4">Experience luxury pet care - book your consultation today</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <div class="luxury-card p-10 mb-8">
+              <h3 class="text-3xl font-bold mb-8 text-gray-800">Visit Our Salon</h3>
+              <div class="space-y-6">
+                <!-- Contact details... -->
+                <!-- (Simplified for brevity as structure is identical) -->
+                <div class="flex items-center">
+                  <div class="feature-icon text-2xl mr-4 flex-shrink-0 m-0" style="width: 50px; height: 50px;">📍</div>
+                  <div>
+                    <p class="font-bold text-gray-800 text-lg">Location</p>
+                    <p class="text-gray-600">123 Luxury Lane, Beverly Hills, CA 90210</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="feature-icon text-2xl mr-4 flex-shrink-0 m-0" style="width: 50px; height: 50px;">📞</div>
+                  <div>
+                    <p class="font-bold text-gray-800 text-lg">Phone</p>
+                    <p class="text-gray-600">(555) 123-4567</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="feature-icon text-2xl mr-4 flex-shrink-0 m-0" style="width: 50px; height: 50px;">📧</div>
+                  <div>
+                    <p class="font-bold text-gray-800 text-lg">Email</p>
+                    <p class="text-gray-600">concierge@happytails.com</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="feature-icon text-2xl mr-4 flex-shrink-0 m-0" style="width: 50px; height: 50px;">🕐</div>
+                  <div>
+                    <p class="font-bold text-gray-800 text-lg">Hours</p>
+                    <p class="text-gray-600">Monday - Saturday: 9AM - 7PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="luxury-card p-10">
+            <h3 class="text-3xl font-bold mb-8 text-gray-800">Send Us a Message</h3>
+            <form id="contact-form">
+              <div class="mb-6"><label for="name" class="block text-gray-700 font-semibold mb-3 text-lg">Your
+                  Name</label> <input type="text" id="name" required class="w-full px-5 py-4 rounded-lg text-lg"></div>
+              <div class="mb-6"><label for="email" class="block text-gray-700 font-semibold mb-3 text-lg">Email
+                  Address</label> <input type="email" id="email" required class="w-full px-5 py-4 rounded-lg text-lg">
+              </div>
+              <div class="mb-6"><label for="phone" class="block text-gray-700 font-semibold mb-3 text-lg">Phone
+                  Number</label> <input type="tel" id="phone" class="w-full px-5 py-4 rounded-lg text-lg"></div>
+              <div class="mb-6"><label for="message"
+                  class="block text-gray-700 font-semibold mb-3 text-lg">Message</label> <textarea id="message" rows="4"
+                  required class="w-full px-5 py-4 rounded-lg text-lg"></textarea></div>
+              <button type="submit" class="luxury-button w-full py-5 rounded-lg font-bold text-lg">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <div class="flex items-center space-x-3 mb-6">
+              <img src="assets/htlogo.png" alt="HappyTails" class="h-10 w-auto" />
+              <div><span class="text-2xl font-bold block"
+                  style="font-family: 'Playfair Display', serif;">HappyTails</span> <span
+                  class="text-xs pink-text uppercase tracking-wider">Luxury Pet Spa</span></div>
+            </div>
+            <p class="text-gray-400 leading-relaxed">Elevating pet grooming to an art form since 2010. Where luxury
+              meets compassionate care.</p>
+          </div>
+          <!-- Footer links (simplified) -->
+          <div>
+            <h4 class="font-bold text-lg mb-6 pink-text">Quick Links</h4>
+            <ul class="space-y-3 text-gray-400">
+              <li><a href="#services" class="hover:text-pink-text transition-colors">Services</a></li>
+              <li><a href="#pricing" class="hover:text-pink-text transition-colors">Pricing</a></li>
+              <li><a href="#reviews" class="hover:text-pink-text transition-colors">Reviews</a></li>
+              <li><a href="#contact" class="hover:text-pink-text transition-colors">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg mb-6 pink-text">Services</h4>
+            <ul class="space-y-3 text-gray-400">
+              <li>Spa &amp; Bath</li>
+              <li>Couture Grooming</li>
+              <li>Diamond Package</li>
+              <li>Show Preparation</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg mb-6 pink-text">Connect</h4>
+            <div class="flex space-x-4 text-3xl mb-6"><a href="#" class="hover:text-pink-text transition-colors">📘</a>
+              <a href="#" class="hover:text-pink-text transition-colors">📷</a> <a href="#"
+                class="hover:text-pink-text transition-colors">🐦</a>
+            </div>
+            <p class="text-gray-400 text-sm">Follow us for daily inspiration and exclusive offers</p>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center">
+          <p class="text-gray-400">© 2024 HappyTails Luxury Pet Spa. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating CTA Button -->
+    <a href="php/register.php" id="floating-book"
+      class="floating-cta luxury-button px-8 py-4 rounded-full font-bold text-lg shadow-2xl no-underline inline-flex items-center justify-center w-auto"
+      style="color:#1a1a1a;">Book Now</a>
+  </div>
+
+  <script>
+    // Minimal JS to handle the menu and slider provided in the snippet
+
+    // Overlay menu
+    const openMenu = document.getElementById('open-menu');
+    const closeMenu = document.getElementById('close-menu');
+    const overlayMenu = document.getElementById('overlay-menu');
+
+    if (openMenu) {
+      openMenu.addEventListener('click', () => {
+        overlayMenu.classList.add('active');
+      });
+    }
+
+    if (closeMenu) {
+      closeMenu.addEventListener('click', () => {
+        overlayMenu.classList.remove('active');
+      });
+    }
+
+    // Menu links close overlay
+    document.querySelectorAll('#overlay-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        overlayMenu.classList.remove('active');
+      });
+    });
+
+    // Testimonial slider
+    const track = document.getElementById('testimonial-track');
+    const prevBtn = document.getElementById('prev-testimonial');
+    const nextBtn = document.getElementById('next-testimonial');
+    let currentTestimonial = 0;
+    const totalTestimonials = 3;
+
+    function updateTestimonial() {
+      if (track) {
+        track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+        updateTestimonial();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+        updateTestimonial();
+      });
+    }
+
+    // Auto-rotate testimonials
+    setInterval(() => {
+      currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+      updateTestimonial();
+    }, 5000);
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message! Our concierge team will contact you shortly.');
+      e.target.reset();
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
